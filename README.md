@@ -1,5 +1,7 @@
 # Insurance Premium Prediction ML Pipeline
 
+**Live Demo:** [Open the Insurance Premium Predictor](https://insurance-premium-predictor-prashant.onrender.com)
+
 An end-to-end Machine Learning project that predicts an individual's insurance premium category based on demographic, lifestyle, and financial attributes.
 
 The project follows a production-oriented ML architecture with modular pipelines, centralized logging, exception handling, FastAPI backend, Streamlit frontend, Docker support, CI/CD pipeline, and live deployment on Render.
