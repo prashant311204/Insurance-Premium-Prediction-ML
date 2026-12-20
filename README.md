@@ -164,7 +164,7 @@ Live app updated automatically ✅
 ### Installation
 
 ```bash
-git clone https://github.com/vviiishu/Insurance-Premium-Prediction-ML-Pipeline.git
+git clone https://github.com/prashant311204/Insurance-Premium-Prediction-ML.git
 cd Insurance-Premium-Prediction-ML-Pipeline
 pip install -r requirements.txt
 ```
