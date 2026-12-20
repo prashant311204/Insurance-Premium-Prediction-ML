@@ -258,7 +258,7 @@ if submitted:
         }
         try:
             with st.spinner("Calculating your estimate..."):
-                response = requests.post(API_URL, json=payload, timeout=(5, 20))
+                response = requests.post(API_URL, json=payload, timeout=(5, 90))
             response.raise_for_status()
             result = response.json()
             category = str(result.get("predicted_category", "")).strip().title()

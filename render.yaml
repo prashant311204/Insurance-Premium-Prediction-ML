@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: insurance-premium-api-prashant
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /
+    autoDeployTrigger: commit
+
+  - type: web
+    name: insurance-premium-predictor-prashant
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./Dockerfile.frontend
+    dockerContext: .
+    autoDeployTrigger: commit
+    envVars:
+      - key: API_URL
+        value: https://insurance-premium-api-prashant.onrender.com
