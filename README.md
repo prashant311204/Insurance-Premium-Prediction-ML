@@ -51,10 +51,11 @@ The project follows a production-oriented ML architecture with modular pipelines
 
 | Service | URL |
 |---------|-----|
-| Streamlit Frontend | https://insurance-frontend-j8wn.onrender.com |
-| Swagger API Docs | https://insurance-backend-wgsm.onrender.com/docs |
+| Streamlit Frontend | https://insurance-premium-predictor-prashant.onrender.com |
+| FastAPI Health Check | https://insurance-premium-api-prashant.onrender.com/ |
+| Swagger API Docs | https://insurance-premium-api-prashant.onrender.com/docs |
 
-> **Note:** Services are hosted on Render free tier. They may take ~30 seconds to wake up on first request after a period of inactivity.
+> **Note:** Both services use Render's free tier and may sleep when idle. The first request can take 50 seconds or more while a service wakes up.
 
 ---
 
@@ -105,6 +106,7 @@ Insurance-Premium-Prediction-ML/
 ├── Dockerfile                     # FastAPI backend image
 ├── Dockerfile.frontend            # Streamlit frontend image
 ├── docker-compose.yml             # Orchestrates both services
+├── render.yaml                    # Render Blueprint for API and frontend
 ├── requirements.txt
 ├── setup.py
 ├── README.md
@@ -133,33 +135,16 @@ Insurance Premium Category (`Low`, `Medium`, `High`)
 
 ---
 
-## CI/CD Pipeline
+## Render Deployment
 
-Every push to `main` branch automatically triggers the CI/CD pipeline via GitHub Actions.
+The repository's `render.yaml` Blueprint defines separate Docker web services for
+the FastAPI API and Streamlit frontend. Both services track the `main` branch.
+The Blueprint sets `API_URL` on the frontend to the public HTTPS API address, so
+the frontend can reach the API even on Render's free plan.
 
-```
-Push code to GitHub
-        │
-        ▼
-CI — Build and Test
-        ├── Install dependencies
-        ├── Check all module imports
-        ├── Run training pipeline
-        ├── Verify model.pkl generated
-        └── Check FastAPI app loads
-        │
-        ✅ CI passes
-        │
-        ▼
-CD — Deploy to Render
-        ├── Trigger backend deploy hook
-        └── Trigger frontend deploy hook
-        │
-        ▼
-Live app updated automatically ✅
-```
-
-> README and documentation changes do not trigger the pipeline — only source code changes do.
+Pushes to `main` are deployed automatically by Render. Deployment status and logs
+are available in the Render dashboard under the `insurance-premium-prediction`
+Blueprint.
 
 ---
 
