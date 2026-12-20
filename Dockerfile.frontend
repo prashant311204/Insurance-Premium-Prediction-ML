@@ -10,6 +10,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 # ── Copy only what the frontend needs ─────────────────────────────────────────
 COPY Frontend.py .
+COPY .streamlit/ ./.streamlit/
 
 # ── Expose Streamlit port ──────────────────────────────────────────────────────
 EXPOSE 8501
