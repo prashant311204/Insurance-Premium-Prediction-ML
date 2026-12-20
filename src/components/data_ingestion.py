@@ -1,6 +1,7 @@
 import os
 import sys
 from dataclasses import dataclass
+from pathlib import Path
 
 import pandas as pd
 from sklearn.model_selection import train_test_split
@@ -20,9 +21,19 @@ class DataIngestionConfig:
 
 class DataIngestion:
     def __init__(self):
+        project_root = Path(__file__).resolve().parents[2]
         self.ingestion_config = DataIngestionConfig()
+        self.ingestion_config.raw_data_path = str(
+            project_root / self.ingestion_config.raw_data_path
+        )
+        self.ingestion_config.train_data_path = str(
+            project_root / self.ingestion_config.train_data_path
+        )
+        self.ingestion_config.test_data_path = str(
+            project_root / self.ingestion_config.test_data_path
+        )
 
-    def initiate_data_ingestion(self, source_path: str = os.path.join("notebook", "insurance.csv")):
+    def initiate_data_ingestion(self, source_path: str = None):
         """
         Reads the raw dataset from `source_path`, stores a copy in artifacts,
         splits it into train/test sets and stores those as well.
@@ -30,6 +41,16 @@ class DataIngestion:
         """
         logger.info("Entered the data ingestion component")
         try:
+            if source_path is None:
+                source_path = (
+                    Path(__file__).resolve().parents[2]
+                    / "notebook"
+                    / "insurance.csv"
+                )
+            else:
+                source_path = Path(source_path)
+                if not source_path.is_absolute():
+                    source_path = Path(__file__).resolve().parents[2] / source_path
             df = pd.read_csv(source_path)
             logger.info(f"Read the dataset as dataframe with shape {df.shape}")
 

@@ -61,7 +61,10 @@ The project follows a production-oriented ML architecture with modular pipelines
 ## Project Structure
 
 ```
-Insurance-Premium-Prediction-ML-Pipeline/
+Insurance-Premium-Prediction-ML/
+│
+├── .streamlit/
+│   └── config.toml               # Local Streamlit settings
 │
 ├── .devcontainer/
 │   └── devcontainer.json          # GitHub Codespaces configuration
@@ -98,6 +101,7 @@ Insurance-Premium-Prediction-ML-Pipeline/
 │
 ├── app.py
 ├── Frontend.py
+├── run_local.bat                 # Windows quick start
 ├── Dockerfile                     # FastAPI backend image
 ├── Dockerfile.frontend            # Streamlit frontend image
 ├── docker-compose.yml             # Orchestrates both services
@@ -165,8 +169,8 @@ Live app updated automatically ✅
 
 ```bash
 git clone https://github.com/prashant311204/Insurance-Premium-Prediction-ML.git
-cd Insurance-Premium-Prediction-ML-Pipeline
-pip install -r requirements.txt
+cd Insurance-Premium-Prediction-ML
+python -m pip install -r requirements.txt
 ```
 
 ### Train the Model
@@ -190,7 +194,7 @@ artifacts/
 ### Run FastAPI Backend
 
 ```bash
-uvicorn app:app --reload
+python -m uvicorn app:app --host 127.0.0.1 --port 8000
 ```
 
 | | URL |
@@ -203,10 +207,22 @@ uvicorn app:app --reload
 Open a second terminal:
 
 ```bash
-streamlit run Frontend.py
+python -m streamlit run Frontend.py --server.address 127.0.0.1 --server.port 8501
 ```
 
 Frontend available at `http://localhost:8501`
+
+### Windows quick start
+
+After installing Python dependencies, double-click `run_local.bat` (or run it
+from Command Prompt). It opens the API and frontend in separate terminal
+windows. The project Streamlit configuration disables usage statistics and
+headless mode avoids the first-run email prompt.
+
+```bat
+python -m pip install -r requirements.txt
+run_local.bat
+```
 
 ---
 
@@ -222,14 +238,14 @@ Frontend available at `http://localhost:8501`
 **1. Train the model first (only needed once)**
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 python -m src.pipeline.training_pipeline
 ```
 
 **2. Build and start both containers**
 
 ```bash
-docker-compose up --build
+docker compose up --build
 ```
 
 **3. Access the apps**
@@ -243,7 +259,7 @@ docker-compose up --build
 **4. Stop the containers**
 
 ```bash
-docker-compose down
+docker compose down
 ```
 
 ### Docker Architecture
@@ -339,7 +355,7 @@ Go to the GitHub repo → click the green **Code** button → **Codespaces** tab
 Codespaces will automatically:
 - Install Python 3.10
 - Install Docker
-- Run `pip install -r requirements.txt`
+- Run `python -m pip install -r requirements.txt`
 
 **3. Train the model**
 
@@ -350,7 +366,7 @@ python -m src.pipeline.training_pipeline
 **4. Run with Docker Compose**
 
 ```bash
-docker-compose up --build
+docker compose up --build
 ```
 
 **5. Access the apps**

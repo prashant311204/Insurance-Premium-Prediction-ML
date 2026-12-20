@@ -3,9 +3,9 @@ import os
 import streamlit as st
 import requests
 
-# FastAPI Endpoint
-# Defaults to localhost for local dev; override with API_URL env var in Docker
-API_URL = os.getenv("API_URL", "http://127.0.0.1:8000") + "/predict"
+# API_URL may be either a base URL or a complete /predict endpoint.
+API_BASE_URL = os.getenv("API_URL", "http://127.0.0.1:8000").rstrip("/")
+API_URL = API_BASE_URL if API_BASE_URL.endswith("/predict") else f"{API_BASE_URL}/predict"
 
 st.set_page_config(
     page_title="Insurance Premium Predictor",
@@ -62,30 +62,33 @@ if st.button("Predict Premium Category"):
     }
 
     try:
-        response = requests.post(API_URL, json=payload)
+        response = requests.post(API_URL, json=payload, timeout=15)
+        response.raise_for_status()
 
-        if response.status_code == 200:
-            result = response.json()
+        result = response.json()
 
-            st.success("Prediction Successful!")
-            st.markdown("### Predicted Premium Category")
-            st.info(result["predicted_category"])
-            st.markdown("---")
+        st.success("Prediction Successful!")
+        st.markdown("### Predicted Premium Category")
+        st.info(result["predicted_category"])
+        st.markdown("---")
 
-            with st.expander("View API Response"):
-                st.json(result)
-
-        else:
-            st.error(f"API returned Status Code: {response.status_code}")
-            try:
-                st.json(response.json())
-            except Exception:
-                st.write(response.text)
+        with st.expander("View API Response"):
+            st.json(result)
 
     except requests.exceptions.ConnectionError:
         st.error("❌ Unable to connect to the FastAPI server.")
         st.info("Start the FastAPI server first using:")
         st.code("uvicorn app:app --reload")
+
+    except requests.exceptions.Timeout:
+        st.error("The API took too long to respond. Please try again.")
+
+    except requests.exceptions.HTTPError as e:
+        st.error(f"API request failed: {e}")
+        try:
+            st.json(response.json())
+        except (ValueError, requests.exceptions.JSONDecodeError):
+            st.write(response.text)
 
     except Exception as e:
         st.error(f"Unexpected Error: {e}")

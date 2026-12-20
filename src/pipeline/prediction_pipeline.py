@@ -1,5 +1,5 @@
-import os
 import sys
+from pathlib import Path
 
 import pandas as pd
 
@@ -59,8 +59,14 @@ class CustomData:
 
 
 class PredictionPipeline:
-    def __init__(self, model_path: str = os.path.join("artifacts", "model.pkl")):
-        self.model_path = model_path
+    def __init__(self, model_path: str = None):
+        project_root = Path(__file__).resolve().parents[2]
+        configured_path = (
+            Path(model_path)
+            if model_path
+            else project_root / "artifacts" / "model.pkl"
+        )
+        self.model_path = str(configured_path.resolve())
         self._model = None
 
     @property

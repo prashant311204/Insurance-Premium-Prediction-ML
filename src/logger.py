@@ -1,13 +1,14 @@
 import logging
-import os
 from datetime import datetime
+from pathlib import Path
 
 LOG_FILE = f"{datetime.now().strftime('%m_%d_%Y_%H_%M_%S')}.log"
 
-LOGS_DIR = os.path.join(os.getcwd(), "logs")
-os.makedirs(LOGS_DIR, exist_ok=True)
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+LOGS_DIR = PROJECT_ROOT / "logs"
+LOGS_DIR.mkdir(parents=True, exist_ok=True)
 
-LOG_FILE_PATH = os.path.join(LOGS_DIR, LOG_FILE)
+LOG_FILE_PATH = LOGS_DIR / LOG_FILE
 
 logging.basicConfig(
     filename=LOG_FILE_PATH,

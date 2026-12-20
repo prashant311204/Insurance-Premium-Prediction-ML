@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Runtime output
+logs/*
+!logs/.gitkeep
+artifacts/raw.csv
+artifacts/train.csv
+artifacts/test.csv
+artifacts/preprocessor.pkl
+artifacts/*.log
+artifacts/streamlit.stdin.txt
+artifacts/streamlit_user/
+
+# Editors and operating systems
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
