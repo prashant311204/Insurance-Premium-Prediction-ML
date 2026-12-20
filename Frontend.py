@@ -102,9 +102,20 @@ st.markdown(
     div[data-testid="stSelectbox"] label,
     div[data-testid="stRadio"] label { color: #33445b; font-weight: 600; }
     div[data-testid="stNumberInput"] input,
-    div[data-testid="stTextInput"] input,
+    div[data-testid="stTextInput"] input {
+        color: #152238 !important;
+        -webkit-text-fill-color: #152238 !important;
+        caret-color: #152238;
+        border-radius: 10px; border-color: #dce5ef; background: #ffffff;
+    }
     div[data-testid="stSelectbox"] [data-baseweb="select"] > div {
-        border-radius: 10px; border-color: #dce5ef; background: #fbfcfe;
+        color: #152238 !important;
+        border-radius: 10px; border-color: #dce5ef; background: #ffffff;
+    }
+    div[data-testid="stSelectbox"] [data-baseweb="select"] input,
+    div[data-testid="stSelectbox"] [data-baseweb="select"] span {
+        color: #152238 !important;
+        -webkit-text-fill-color: #152238 !important;
     }
     div[data-testid="stFormSubmitButton"] button {
         min-height: 3rem; border: 0; border-radius: 11px;
