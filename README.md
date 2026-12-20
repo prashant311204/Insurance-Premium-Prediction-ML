@@ -203,8 +203,10 @@ Frontend available at `http://localhost:8501`
 
 After installing Python dependencies, double-click `run_local.bat` (or run it
 from Command Prompt). It opens the API and frontend in separate terminal
-windows. The project Streamlit configuration disables usage statistics and
-headless mode avoids the first-run email prompt.
+windows. The script uses API port `8001` to avoid common Windows restrictions on
+port `8000`; the frontend remains at `http://127.0.0.1:8501`. The project
+Streamlit configuration disables usage statistics and headless mode avoids the
+first-run email prompt.
 
 ```bat
 python -m pip install -r requirements.txt
